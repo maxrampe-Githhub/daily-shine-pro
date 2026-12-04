@@ -32,6 +32,7 @@ export type Database = {
           vehicle_type: string | null
           vehicle_year: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -75,6 +76,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
