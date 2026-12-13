@@ -12,6 +12,10 @@ export const Route = createFileRoute("/auth")({
     meta: [
       { title: "Sign In | Daily Detailers" },
       { name: "description", content: "Sign in or create an account to book your detail." },
+      { property: "og:title", content: "Sign In | Daily Detailers" },
+      { property: "og:description", content: "Sign in or create an account to book your detail." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AuthPage,

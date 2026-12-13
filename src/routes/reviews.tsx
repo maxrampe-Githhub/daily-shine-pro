@@ -11,6 +11,8 @@ export const Route = createFileRoute("/reviews")({
       { name: "description", content: "Real reviews from real customers — see what people say about Daily Detailers in Grand Rapids." },
       { property: "og:title", content: "Customer Reviews | Daily Detailers" },
       { property: "og:description", content: "Our reputation speaks for itself." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ReviewsPage,

@@ -18,6 +18,8 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: "Request a quote for your auto detail in Grand Rapids — fast response, transparent pricing." },
       { property: "og:title", content: "Get a Quote | Daily Detailers" },
       { property: "og:description", content: "Fill out the form or give us a call. We'll get back to you with a quote." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ContactPage,

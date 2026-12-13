@@ -11,6 +11,8 @@ export const Route = createFileRoute("/services")({
       { name: "description", content: "Transparent pricing and premium detailing packages — interior, exterior, and combo." },
       { property: "og:title", content: "Services & Pricing | Daily Detailers" },
       { property: "og:description", content: "Every package built to deliver a showroom result." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ServicesPage,

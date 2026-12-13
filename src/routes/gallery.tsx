@@ -6,6 +6,11 @@ import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
 import { cn } from "@/lib/utils";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import rearSeats from "@/assets/detailed-rear-seats.png.asset.json";
+import silverHonda from "@/assets/silver-honda-exterior.png.asset.json";
+import blackHonda from "@/assets/black-honda-exterior.webp.asset.json";
+import mercedes from "@/assets/mercedes-g-class-exterior.png.asset.json";
+import lamborghini from "@/assets/lamborghini-steering-wheel.webp.asset.json";
 
 export const Route = createFileRoute("/gallery")({
   head: () => ({
@@ -14,6 +19,8 @@ export const Route = createFileRoute("/gallery")({
       { name: "description", content: "Browse our portfolio of detailing transformations — interiors, exteriors, foam washes, and before & afters." },
       { property: "og:title", content: "Gallery | Daily Detailers" },
       { property: "og:description", content: "Real vehicles. Real transformations." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: GalleryPage,
@@ -22,7 +29,7 @@ export const Route = createFileRoute("/gallery")({
 type Category = "All" | "Exterior" | "Interior" | "Foam Wash" | "Before & After";
 
 const B = "https://media.base44.com/images/public/6a19f1e4f74f64e6fc6e6824";
-const ITEMS: { src: string; alt: string; category: Exclude<Category, "All"> }[] = [
+const ITEMS: { src: string; alt: string; category: Exclude<Category, "All"> | "Photo" }[] = [
   { src: `${B}/3fdfc006f_IMG_3559.jpg`, alt: "Black Truck Exterior", category: "Exterior" },
   { src: `${B}/73ffcd95d_IMG_7609.jpg`, alt: "Porsche Exterior", category: "Exterior" },
   { src: `${B}/7671c2361_IMG_7594.jpg`, alt: "Porsche Interior", category: "Interior" },
@@ -35,6 +42,11 @@ const ITEMS: { src: string; alt: string; category: Exclude<Category, "All"> }[] 
   { src: `${B}/5de52028d_image.png`, alt: "After — Interior Floor", category: "Before & After" },
   { src: `${B}/e0f19d0ae_image.png`, alt: "Before — Rear Seats", category: "Before & After" },
   { src: `${B}/3cbd3acd5_image.png`, alt: "After — Rear Seats", category: "Before & After" },
+  { src: rearSeats.url, alt: "Finished Interior Detail — Brown and Black Rear Seats", category: "Interior" },
+  { src: silverHonda.url, alt: "Finished Exterior Detail — Silver Honda SUV", category: "Exterior" },
+  { src: blackHonda.url, alt: "Finished Exterior Detail — Black Honda SUV", category: "Exterior" },
+  { src: mercedes.url, alt: "Finished Exterior Detail — Mercedes-Benz G-Class", category: "Exterior" },
+  { src: lamborghini.url, alt: "Lamborghini Steering Wheel with Daily Detailers Cards", category: "Photo" },
 ];
 
 const CATEGORIES: Category[] = ["All", "Exterior", "Interior", "Foam Wash", "Before & After"];
@@ -125,7 +137,7 @@ function GalleryPage() {
                 <ChevronLeft className="size-3.5" /> Prev
               </button>
               <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                {open.alt} · {openIndex! + 1}/{items.length}
+                {open.alt} · {(openIndex ?? 0) + 1}/{items.length}
               </p>
               <button
                 onClick={() => step(1)}

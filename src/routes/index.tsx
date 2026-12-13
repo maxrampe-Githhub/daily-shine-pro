@@ -13,6 +13,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Fast, reliable, high-quality auto detailing in Grand Rapids, MI. Book your detail online with Daily Detailers." },
       { property: "og:title", content: "Premium Auto Detailing | Daily Detailers" },
       { property: "og:description", content: "Precision detailing that makes your car look brand new." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Index,

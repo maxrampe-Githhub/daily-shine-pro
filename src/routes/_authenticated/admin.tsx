@@ -7,7 +7,15 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => ({ meta: [{ title: "Admin | Daily Detailers" }, { name: "robots", content: "noindex,nofollow" }] }),
+  head: () => ({ meta: [
+    { title: "Admin | Daily Detailers" },
+    { name: "description", content: "Private appointment management for Daily Detailers." },
+    { property: "og:title", content: "Admin | Daily Detailers" },
+    { property: "og:description", content: "Private appointment management for Daily Detailers." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex,nofollow" },
+  ] }),
   component: AdminPage,
 });
 
