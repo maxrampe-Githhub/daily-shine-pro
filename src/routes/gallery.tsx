@@ -29,6 +29,10 @@ export const Route = createFileRoute("/gallery")({
 type Category = "All" | "Exterior" | "Interior" | "Foam Wash" | "Before & After";
 
 const B = "https://media.base44.com/images/public/6a19f1e4f74f64e6fc6e6824";
+// The custom domain is hosted outside Lovable, so resolve asset pointers
+// against the published Lovable host that serves these files.
+const galleryAssetUrl = (asset: { url: string }) =>
+  new URL(asset.url, "https://daily-shine-dream.lovable.app").href;
 const ITEMS: { src: string; alt: string; category: Exclude<Category, "All"> | "Photo" }[] = [
   { src: `${B}/3fdfc006f_IMG_3559.jpg`, alt: "Black Truck Exterior", category: "Exterior" },
   { src: `${B}/73ffcd95d_IMG_7609.jpg`, alt: "Porsche Exterior", category: "Exterior" },
@@ -42,11 +46,11 @@ const ITEMS: { src: string; alt: string; category: Exclude<Category, "All"> | "P
   { src: `${B}/5de52028d_image.png`, alt: "After — Interior Floor", category: "Before & After" },
   { src: `${B}/e0f19d0ae_image.png`, alt: "Before — Rear Seats", category: "Before & After" },
   { src: `${B}/3cbd3acd5_image.png`, alt: "After — Rear Seats", category: "Before & After" },
-  { src: rearSeats.url, alt: "Finished Interior Detail — Brown and Black Rear Seats", category: "Interior" },
-  { src: silverHonda.url, alt: "Finished Exterior Detail — Silver Honda SUV", category: "Exterior" },
-  { src: blackHonda.url, alt: "Finished Exterior Detail — Black Honda SUV", category: "Exterior" },
-  { src: mercedes.url, alt: "Finished Exterior Detail — Mercedes-Benz G-Class", category: "Exterior" },
-  { src: lamborghini.url, alt: "Lamborghini Steering Wheel with Daily Detailers Cards", category: "Photo" },
+  { src: galleryAssetUrl(rearSeats), alt: "Finished Interior Detail — Brown and Black Rear Seats", category: "Interior" },
+  { src: galleryAssetUrl(silverHonda), alt: "Finished Exterior Detail — Silver Honda SUV", category: "Exterior" },
+  { src: galleryAssetUrl(blackHonda), alt: "Finished Exterior Detail — Black Honda SUV", category: "Exterior" },
+  { src: galleryAssetUrl(mercedes), alt: "Finished Exterior Detail — Mercedes-Benz G-Class", category: "Exterior" },
+  { src: galleryAssetUrl(lamborghini), alt: "Lamborghini Steering Wheel with Daily Detailers Cards", category: "Photo" },
 ];
 
 const CATEGORIES: Category[] = ["All", "Exterior", "Interior", "Foam Wash", "Before & After"];
