@@ -97,6 +97,7 @@ export function SiteFooter() {
           </span>
         </div>
       </div>
+      <div aria-hidden="true" data-testid="snow-baseline" className="holiday-snow-baseline" />
     </footer>
   );
 }
