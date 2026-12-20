@@ -189,6 +189,20 @@
   animation: holiday-snowfall var(--snow-duration) var(--snow-delay) linear infinite;
 }
 
+.christmas-greeting {
+  animation: christmas-greeting 7s ease-in-out both;
+}
+
+@keyframes christmas-greeting {
+  0% { opacity: 0; transform: translateY(5px); }
+  10%, 45% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-greeting { animation: none; }
+}
+
 .holiday-snow[data-paused="true"] .holiday-snowflake {
   animation-play-state: paused;
 }

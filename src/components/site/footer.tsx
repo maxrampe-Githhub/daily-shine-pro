@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, Phone, MapPin } from "lucide-react";
+import { Instagram, Phone, MapPin, TreePine, Gift, Star } from "lucide-react";
 
 const NAV = [
   { to: "/", label: "Home" },
@@ -97,7 +97,18 @@ export function SiteFooter() {
           </span>
         </div>
       </div>
-      <div aria-hidden="true" data-testid="snow-baseline" className="holiday-snow-baseline" />
+      <div className="relative h-24" aria-hidden="true" data-testid="christmas-footer">
+        <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 items-end gap-2 text-primary">
+          <Gift className="size-7 text-destructive" />
+          <Gift className="size-9" />
+          <div className="relative">
+            <Star className="absolute -top-2 left-1/2 size-4 -translate-x-1/2 fill-current text-snow" />
+            <TreePine className="size-16 fill-primary/20" strokeWidth={1.5} />
+          </div>
+          <Gift className="size-8 text-destructive" />
+        </div>
+        <div data-testid="snow-baseline" className="holiday-snow-baseline absolute bottom-0" />
+      </div>
     </footer>
   );
 }
