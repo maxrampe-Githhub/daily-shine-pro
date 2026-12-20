@@ -165,9 +165,9 @@
   z-index: 30;
   overflow: hidden;
   pointer-events: none;
-  opacity: 0.3;
-  /* Keep most flakes at the edges, with only a whisper over the content. */
-  mask-image: linear-gradient(to right, var(--snow), color-mix(in oklab, var(--snow) 25%, transparent) 25%, color-mix(in oklab, var(--snow) 25%, transparent) 75%, var(--snow));
+  opacity: 0.5;
+  /* More visible at the edges, still softened over the content. */
+  mask-image: linear-gradient(to right, var(--snow), color-mix(in oklab, var(--snow) 40%, transparent) 25%, color-mix(in oklab, var(--snow) 40%, transparent) 75%, var(--snow));
 }
 
 .holiday-snowflake {
