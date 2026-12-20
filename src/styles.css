@@ -170,6 +170,30 @@
   mask-image: linear-gradient(to right, var(--snow), color-mix(in oklab, var(--snow) 40%, transparent) 25%, color-mix(in oklab, var(--snow) 40%, transparent) 75%, var(--snow));
 }
 
+.holiday-snow::before,
+.holiday-snow::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  width: clamp(90px, 22vw, 280px);
+  height: 23px;
+  background: var(--snow);
+  pointer-events: none;
+}
+
+.holiday-snow::before {
+  left: -12px;
+  border-radius: 35% 100% 0 0;
+  mask-image: linear-gradient(to right, var(--snow) 30%, transparent);
+}
+
+.holiday-snow::after {
+  right: -12px;
+  height: 19px;
+  border-radius: 100% 35% 0 0;
+  mask-image: linear-gradient(to left, var(--snow) 30%, transparent);
+}
+
 .holiday-snowflake {
   position: absolute;
   top: -10px;
