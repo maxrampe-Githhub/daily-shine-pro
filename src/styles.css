@@ -61,6 +61,7 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-snow: var(--snow);
 }
 
 :root {
@@ -132,6 +133,70 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+/* Temporary Christmas palette. The original beige definitions above stay intact
+ * for easy restoration: remove this override and the Snowfall decoration. */
+:root,
+.dark {
+  --background: oklch(0.13 0 0);
+  --foreground: oklch(0.96 0 0);
+  --card: oklch(0.17 0 0);
+  --card-foreground: oklch(0.96 0 0);
+  --popover: oklch(0.17 0 0);
+  --popover-foreground: oklch(0.96 0 0);
+  --primary: oklch(0.72 0.17 150);
+  --primary-foreground: oklch(0.15 0.015 150);
+  --secondary: oklch(0.21 0 0);
+  --secondary-foreground: oklch(0.96 0 0);
+  --muted: oklch(0.21 0 0);
+  --muted-foreground: oklch(0.70 0 0);
+  --accent: oklch(0.27 0.035 150);
+  --accent-foreground: oklch(0.96 0 0);
+  --border: oklch(0.34 0.015 150 / 55%);
+  --input: oklch(0.34 0.015 150);
+  --ring: oklch(0.72 0.17 150);
+  --snow: oklch(0.98 0 0);
+}
+
+.holiday-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.3;
+  /* Keep most flakes at the edges, with only a whisper over the content. */
+  mask-image: linear-gradient(to right, var(--snow), color-mix(in oklab, var(--snow) 25%, transparent) 25%, color-mix(in oklab, var(--snow) 25%, transparent) 75%, var(--snow));
+}
+
+.holiday-snowflake {
+  position: absolute;
+  top: -10px;
+  left: var(--snow-left);
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: var(--snow);
+  animation: holiday-snowfall var(--snow-duration) var(--snow-delay) linear infinite;
+}
+
+.holiday-snow[data-paused="true"] .holiday-snowflake {
+  animation-play-state: paused;
+}
+
+@keyframes holiday-snowfall {
+  from { transform: translate3d(0, -10px, 0); }
+  to { transform: translate3d(var(--snow-drift), calc(100dvh + 20px), 0); }
+}
+
+@media (max-width: 640px) {
+  .holiday-snowflake:nth-child(even) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-snow, .holiday-snow-control { display: none; }
+  .holiday-snowflake { animation: none; }
 }
 
 @layer base {
