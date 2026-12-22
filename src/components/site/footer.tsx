@@ -99,13 +99,16 @@ export function SiteFooter() {
       </div>
       <div className="relative h-24" aria-hidden="true" data-testid="christmas-footer">
         <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 items-end gap-2 text-primary">
-          <Gift className="size-7 text-destructive" />
+          <Gift className="size-7 text-holiday-red" />
           <Gift className="size-9" />
           <div className="relative">
             <Star className="absolute -top-2 left-1/2 size-4 -translate-x-1/2 fill-current text-snow" />
             <TreePine className="size-16 fill-primary/20" strokeWidth={1.5} />
+            <span className="absolute left-7 top-5 size-1.5 rounded-full bg-holiday-red" />
+            <span className="absolute left-5 top-8 size-1.5 rounded-full bg-holiday-red" />
+            <span className="absolute right-5 top-10 size-1.5 rounded-full bg-holiday-red" />
           </div>
-          <Gift className="size-8 text-destructive" />
+          <Gift className="size-8 text-holiday-red" />
         </div>
         <div data-testid="snow-baseline" className="holiday-snow-baseline absolute bottom-0" />
       </div>
